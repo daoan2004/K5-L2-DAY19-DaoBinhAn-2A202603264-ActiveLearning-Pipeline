@@ -4,14 +4,21 @@ Giữ các đề mục và điền nội dung vào từng chỗ trống. Nếu c
 
 ## 1. Dữ liệu
 
-- **Weight khởi tạo** …
-- **Số ảnh test và số box theo từng lớp** (`car`, `truck`, `pedestrian`) …
-- **Cách tôi chọn 20 ảnh vòng 0 và lý do** …
+- **Weight khởi tạo** `yolo26n.pt`, giữ nguyên giữa các vòng. Cấu hình: 50 epoch, imgsz=640, freeze=23.
+- **Số ảnh test và số box theo từng lớp**: 30 ảnh; `car`: 67, `truck`: 2, `pedestrian`: 5. Test được chốt tại commit `f6e3354` trước khi train.
+- **Cách tôi chọn 20 ảnh vòng 0 và lý do**: dùng `py tools/al.py init --seed 42`, tạo danh sách trải đều các đoạn ghi. Lý do cá nhân chọn cách này: …
 - **Quy ước tôi tự thêm khi gán nhãn** (kèm ID ảnh nếu có) …
 
 ## 2. Kết quả từng phase
 
-Dán bảng từ `results/summary.md` sau khi chạy `python3 tools/al.py summary`.
+Bảng do `py tools/al.py summary` tạo từ kết quả thực tế:
+
+| Model | Ảnh train | mAP50 | Precision | Recall | F1 | AP50 car | AP50 truck | AP50 pedestrian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | 0 | 0.455 | 0.643 | 0.851 | 0.733 | 0.846 | 0.118 | 0.401 |
+| round0 | 20 | 0.394 | 0.805 | 0.838 | 0.821 | 0.917 | 0.000 | 0.267 |
+| round1 | 35 | 0.478 | 0.756 | 0.878 | 0.812 | 0.935 | 0.000 | 0.500 |
+| round2 | 50 | 0.609 | 0.761 | 0.905 | 0.827 | 0.927 | 0.341 | 0.560 |
 
 **AP50** đo chất lượng phát hiện của từng lớp ở ngưỡng [IoU](docs/GUIDELINE.md#2-cách-vẽ-box) 0,50. **mAP50** là trung bình AP50 của các lớp có nhãn trong bộ test. Dấu `–` nghĩa là chỉ số chưa xác định, chẳng hạn AP50 của một lớp không có nhãn test.
 
@@ -23,8 +30,8 @@ Dùng số ảnh trong `selections/roundN.txt` làm mẫu số. Lấy số box t
 
 | Vòng | Số ảnh đã duyệt / số ảnh được chọn | Số box giữ / chỉnh / đổi lớp / thêm / xóa | ID ảnh bất định tiêu biểu và vì sao model phân vân |
 |---|---:|---|---|
-| round1 | … | … | … |
-| round2 | … | … | … |
+| round1 | 15 / 15 | 47 / 7 / 0 / 11 / 6 | … |
+| round2 | 15 / 15 | 38 / 2 / 3 / 1 / 2 | … |
 
 Nếu đã hoàn thành vòng 3, thêm một dòng vào bảng.
 
